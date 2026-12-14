@@ -43,3 +43,38 @@ Possible products: searchable incident database, risk dashboards, institutional 
 **CryptoLoss Atlas** (recommended working name), LossLedger, ChainLoss Index, RiskAtlas, CryptoRisk Observatory, LossLens. Check trademarks, domain availability and collisions before branding.
 
 **Core rule:** Verified loss, estimated loss, insured loss, and economic loss of access are different categories; do not merge them.
+
+## Strategic positioning: Aladdin-like crypto risk intelligence (decision, 2026-12-14)
+
+**Ambition:** Build a trusted, industry-grade crypto risk intelligence system used by insurers, reinsurers, exchanges, custodians, security teams and qualified capital providers. It should become useful for pricing, stress testing, capital allocation, loss prevention and risk-transfer diligence, not merely a searchable hack archive.
+
+### Working product architecture and names
+- **LossLedger** — working name for the underlying normalized, source-backed loss-event and exposure registry; preserves original evidence and revisions.
+- **RiskAtlas** — working name for the commercial analytics platform: comparable-cohort risk models, scenario analysis, risk scoring, tail-risk/correlation studies, underwriting APIs and institution-facing reports.
+- **CryptoSure** — potential first insurance user and source of appropriately permissioned, protected claims/recovery experience.
+- **4DeFi** — potential distribution and transaction venue for legally authorized insurance/reinsurance risk transfer; can consume RiskAtlas analytics and, subject to contracts and privacy rules, contribute aggregated marketplace outcomes.
+Names are provisional pending trademark, domain and collision checks.
+
+### Data and model flywheel
+Historical incident sources + verified on-chain evidence + exposure denominators + appropriately permissioned proprietary claims + permitted aggregated marketplace experience -> quality-controlled event records -> reproducible, versioned risk models -> underwriting and diligence decisions -> independently evaluated outcomes -> model recalibration. Never infer actuarial probabilities from reported loss counts alone.
+
+### Independence, fairness and trust boundaries
+- **Do not trade against, reveal or disadvantage clients using confidential positions or proprietary information.** Define contractual permitted uses, access controls, retention and independent governance.
+- Maintain separate access domains for insurer-specific claims, marketplace participant positions, and generally licensed analytics; aggregate and de-identify only where defensible against reidentification.
+- Preserve audit trails, reproducibility, independent model validation and customer rights to challenge erroneous records.
+- Do not favor CryptoSure or a 4DeFi participant in published risk scores merely because they are affiliated; disclose material conflicts and apply consistent methodologies.
+- Differentiate raw observations, verified facts, modeled estimates, and recommendations; publish uncertainty and coverage gaps.
+- Review applicable insurance, reinsurance, broker/intermediary, securities, market-data, privacy and antitrust obligations before commercialization.
+
+### Potential revenue and go-to-market
+Start **before carrier launch** with a curated historical dataset, methodology, evidence grades, exposure estimates, backtesting and sample risk reports. Pilot subscription dashboards, institutional API, research reports, alerts and custom risk analytics. Expand into 4DeFi integrations and insurer/reinsurer workflows after proving utility and appropriate permissions. A separate legal entity and governance structure may become desirable, but is not decided.
+
+### Initial milestones and acceptance tests
+1. Publish schema, source/provenance rules, incident deduplication, correction policy and independent corroboration logic.
+2. Seed representative incidents across early crypto, exchange custody, self-custody, smart contracts, bridges and access-loss.
+3. Implement separate credibility, completeness, relevance, recency and selection-bias dimensions, with model/version history.
+4. Add defensible exposure denominators, correlated-risk modeling, confidence intervals and out-of-sample validation.
+5. Ship a prototype institutional report comparing at least two genuinely comparable cohorts, with all assumptions and limitations disclosed.
+6. Define data licensing and confidentiality boundaries before importing customer claims or marketplace trading information.
+
+**North star:** Become trusted decision infrastructure for crypto risk, not a platform that monetizes customer secrets.
