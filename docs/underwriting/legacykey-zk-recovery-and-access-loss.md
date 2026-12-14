@@ -36,3 +36,26 @@ LegacyKey documents a compiled estate-switch contract (heartbeat, grace period, 
 - Can permanent access loss be insured at all under the intended license and policy language?
 
 **Core principle:** Price every material unverifiable risk; never confuse inability to verify with proof of fraud.
+## Decision recorded: separate living-owner recovery and inheritance (2026-12-14)
+
+**Accepted product architecture:** Two independent authorization pathways may reuse vetted cryptographic primitives but MUST NOT share activation criteria or automatically grant each other's privileges.
+
+### Living-owner lost-key recovery
+- Initiated by a living owner through a separately enrolled recovery identity/credential and authorized guardian set; do not assume a missing heartbeat establishes death.
+- Require independent identity/authority verification, an m-of-n recovery quorum, a cooling-off period, out-of-band alerts, challenge/hold mechanism and audit trail.
+- Recovery guardians may help restore control but do not acquire beneficial ownership or inheritance rights.
+- If the original wallet key is compromised rather than merely lost, recovery must move assets or authority to a freshly secured destination when technically possible; reconstructing the same exposed key is not adequate.
+- Define what happens if owner authentication is impossible, guardians collude, an owner is incapacitated, or funds cannot be moved.
+
+### Inheritance
+- Uses LegacyKey's separate heartbeat/grace and heir-quorum logic; execution only after the contract's required conditions and safeguards.
+- Heirs' entitlement must follow the estate plan and applicable law. Inheritance permissions do not authorize premature living-owner recovery.
+- Use domain-separated commitments, guardian roles, keys, nullifiers, approvals and audit records for each pathway; no cross-path replay or privilege escalation.
+
+### Insurance consequence
+- CryptoSure can recognize verified enrollment, guardian acknowledgments and periodically tested recovery as potential underwriting evidence, with explicit residual uncertainty.
+- Any premium discount requires measured or credible evidence of lower expected insured losses, accounting for recovery-system attack surface.
+- Standard theft cover and optional loss-of-access coverage remain separate products/endorsements with distinct triggers, exclusions and pricing.
+- Do not claim the planned Shamir release or new living-owner recovery circuit is already implemented. Both require design, tests, threat modeling and security review.
+
+**Key safety invariant:** Lost keys ≠ death; recovery authority ≠ inheritance authority.
