@@ -40,3 +40,17 @@ These are **business invariants and conceptual state-machine mechanics**, not ve
 ## Interview takeaway
 
 **“Approved” means the claim qualifies; “Paid” means funds were actually delivered. A unique claim/payment identifier, payment status, and settlement reference prevent duplicate payouts and make retries safe.**
+
+## Key rotation, lost devices, and payout destination safety
+
+**Never pay an obsolete, revoked, or compromised destination.** Before each payout, resolve the claimant's currently authorized destination using the authoritative wallet-recovery/key-rotation state. A previously approved wallet address is not automatically still safe.
+
+- Authenticate the claimant and verify the recovery/rotation was validly authorized; apply fraud controls, independent verification, and any recovery waiting period.
+- Maintain an auditable, versioned mapping of policy/claim to current authorized payout destination, its network, effective time, and revocation status. Preserve history for investigation but never use superseded destinations for new payouts.
+- Bind payout authorization to the current destination **and authorization version**; reject stale requests and revalidate immediately before release. Concurrent recovery and payout operations must be serialized or otherwise protected from race conditions.
+- Put payouts on hold when a device loss, suspected compromise, recovery dispute, or unresolved rotation is reported. Resume only after recovery verification.
+- Distinguish **key rotation** from **address rotation**: changing keys does not necessarily revoke spending authority over an old address. Wallet-specific control and revocation semantics must be verified.
+- If payment is already broadcast or settled, address rotation cannot necessarily recall it. Require pre-broadcast validation, support cancellation only when actually possible, and reconcile ambiguous in-flight transfers.
+- Combine these checks with existing anti-duplicate rules: confirm no prior settled or unresolved payout, then confirm the **latest authorized destination** before initiating a new transfer.
+
+**Security invariant:** A payout may execute only when the claim is approved, no conflicting payout exists, and the destination matches the claimant's latest verified, non-revoked authorization record at execution time.
