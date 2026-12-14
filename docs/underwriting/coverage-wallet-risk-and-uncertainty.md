@@ -46,3 +46,31 @@ Enroll and record risk evidence → verify policy and insured exposure at incide
 - Specify which incident response actions are mandatory and which require customer consent.
 
 **Implementation warning:** Insurance policy language, licensing, claims handling and exclusions require jurisdiction-specific legal and actuarial review before sale. This record is a product-design artifact, not binding coverage.
+## Dual-model granular risk pricing — decision recorded 2026-12-14
+
+**Product design:** Present customers with a simple, comprehensible coverage/security **tier** while calculating an individualized premium using a granular, evidence-weighted **risk score**. The tier is a user-facing explanation, not a substitute for the actual filed/approved rating rules where required.
+
+### Pricing mechanics (conceptual; not actuarially calibrated)
+1. Establish a **base rate** by covered peril, policy limit, deductible, insured asset/custody type, jurisdiction and exposure duration.
+2. Assess each relevant security control separately: hardware-backed signing, multi-factor authorization where applicable, transaction approvals, guardian quorum, LegacyKey recovery enrollment, tested recoverability, incident notification and education.
+3. For each control record its **state** (verified / third-party attested / self-declared / unknown / failed), evidence source, timestamp, expiry and scope. A completed course proves attendance, not safe behavior. Shamir/VSS commitments and guardian receipts prove only their specified cryptographic predicates, not durable custody or future recoverability.
+4. Assign control-specific **risk adjustments** based on expected loss frequency and severity, not arbitrary points. Avoid double counting correlated safeguards. Keep unverified exposure in an explicit uncertainty component, rather than classifying the customer as fraudulent.
+5. Translate the actuarially supported adjustments into a granular score and a clear tier label (e.g., Standard / Verified / Enhanced). Publish the actual requirements, discounts, exclusions, and reasons for material changes in plain language.
+6. Apply bounded credits, minimum premiums, underwriting floors and caps consistent with solvency, fairness and jurisdictional insurance rules. Premium changes normally apply prospectively under the policy, not retroactively after a claim.
+7. Reassess on evidence expiry, verified security changes and renewal; preserve versioned decisions and appeal/correction mechanisms.
+
+**Illustrative formula only:**
+`indicatedPremium = baseExpectedLoss + uncertaintyLoad + expenses + capitalAndReinsuranceCost + margin - validatedControlCredits`.
+No numerical discounts or tier thresholds are adopted until loss data, stress testing, legal review and actuarial calibration support them.
+
+### Midnight role and privacy
+- Use commitments and zero-knowledge proofs to verify **eligibility for a defined rating factor or tier** without publishing underlying sensitive guardian identities, wallet details or attestations.
+- Keep the underlying evidence and actuarial rationale auditable by authorized reviewers; a ZK proof does not make self-reported evidence true.
+- Do not put seed phrases, Shamir shares, plaintext private keys or customer security answers on-chain.
+- Maintain policy/rating versioning, evidence expiry, revocation and safeguards against duplicate credit claims.
+
+### Product boundary
+Institutional custody and self-custody policies must have separate risk models. Lost-access protection remains an optional, separately priced rider rather than being silently included in theft coverage.
+
+### Open implementation tasks
+Define factor catalog and evidence schema; threat-model correlated controls; establish loss-data collection and calibration; define tier mapping; evaluate privacy-preserving rating proofs; have insurance counsel and actuaries review any live pricing plan.
